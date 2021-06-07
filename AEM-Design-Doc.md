@@ -1,36 +1,33 @@
-⚠️ _Note: this template is [a copy of the one in the Alpha-Site Wiki](https://github.com/DTS-STN/Alpha-Site/wiki/Design-Doc-Template)._ ⚠️
+# AEM (Adobe Experience Manager)
 
-# [ Title of Design Doc ]
-
-status of design doc:
-![draft status](https://img.shields.io/badge/Status-Draft-red)
+Status of design doc:
+<!-- ![draft status](https://img.shields.io/badge/Status-Draft-red) -->
 ![review status](https://img.shields.io/badge/Status-Being%20Reviewed-yellow)
-![finalized status](https://img.shields.io/badge/Status-Finalized-green)
-![archived](https://img.shields.io/badge/Status-Archived-lightgrey)
+<!-- ![finalized status](https://img.shields.io/badge/Status-Finalized-green)
+![archived](https://img.shields.io/badge/Status-Archived-lightgrey) -->
 
-Authors: [Names of who Authored this Design Doc]
+Authors: Kris Charbonneau
 
-Reviewers: [Name of who reviewed this Design Doc and when]
+Reviewers: Marco Flores, Mike Pond, Paul Craig
 
 ## Overview  
 
-High level summary describing what this design doc entails. Should inform the reader whether its useful for them or not... 3 paragraphs max
-
+Content management systems create an easy way for our content creators to add content to our sites without having to touch any code. This design document will outline how we plan to implement AEM alongside our application.
 
 ## Context
 
-A description of the problem trying to be solved. This is a good place to include the related user story and explain why this solution is necessary
+As mentioned above, we want to make adding content as accessible as possible for our content creators so that when the creators make revisions to the content fragment in AEM, the changes show up on our application.
 
 ## Goals and Non-Goals 
 
 ### Goals 
 
-* describe the desired user impacts of the solution and what you want it to achieve from different user perspectives
-* describe how you will measure success
+* Provide a means for our content creators to easily add content to our site
+* Content added via AEM's interface immediately shows up on our site
 
 ### Non-Goals 
 
-* describe what this solution is not trying to achieve and what will not be fixed or implemented by this solution 
+* AEM will strictly be used to add content to an already existing application. We will not be building out full pages with AEM.
 
 
 ## Milestones 
@@ -51,27 +48,49 @@ Milestone 2 - [ goal ] [date]
 
 ## Existing Solution 
 
-If there is an existing solution what is it, why does it need to be changed ( maybe illustrate problems through a diagram ) ... link to the old design doc if necessary 
+The existing solution for adding new data is our own API which simply grabs the data from a local JSON file. At the time of writing this, we currently only have this functionality set up for the topic boxes on our landing page. Going forward this will still be used for testing for devs, however `(Local)` will be appended to the content to differentiate between the two data sources, as seen here:
+
+![local-data-topic-box](https://user-images.githubusercontent.com/71025360/121026451-24a72680-c774-11eb-88d0-561ad786925a.png)
 
 ## Proposed Solution 
 
-Technical Architecture section... describe in technical details the new solution and how it will solve the outline problems. Be detailed here... diagrams are always an asset. A developer should be able to read this section and understand what they need to do while you not being there
+The proposed solution here is to use content fragments. Content fragments are the AEM answer to using a Headless CMS. You can define a content fragment model, create content fragments, and then use a public JSON endpoint to retrieve them. 
+
+A content fragment model uses a drag and drop interface to create a model for some data type. So, if you wanted to create an event content model, you might use: “title”, “description”, “location”, “time”, etc. At the time of writing this document, we've only defined a content model for our topic boxes, which you can see below:
+
+![content-fragment-model](https://user-images.githubusercontent.com/71025360/121043894-0b59a680-c783-11eb-85c9-d971ad6657e7.PNG)
+
+For this content model, we've defined a `title`, a language `dropdown field` with the choice of English or French, a `description`, a `link` (ie /having-a-baby), and `tags` which are for the "find information about" labels on our topic boxes.
+
+Once the content model is created, you can create content fragments using this model as a template. Using the `Having a Baby` topic box as an example, below is how it would look to create the fragment:
+
+![content-fragment-having-a-baby](https://user-images.githubusercontent.com/71025360/121047385-3a244c80-c784-11eb-84c4-399b9293e507.PNG)
+
+And this is the result we should see on our webpage:
+
+![AEM-data-topic-box](https://user-images.githubusercontent.com/71025360/121048004-64760a00-c784-11eb-9d51-ce3ef8e33bb3.png)
+
+And how our content fragments look in AEM once created:
+
+![content-fragments-list](https://user-images.githubusercontent.com/71025360/121048815-23322a00-c785-11eb-8ed7-c5861f6e5f85.PNG)
+
+All of this data can then be retrieved from a JSON endpoint to be used in our topic boxes on our live domain.
+
 
 ## Testability, Monitoring and Alerting 
 
-How will this solution be tested, once in production how will things be supported and how alerts will be sent out when things go wrong
+Unit tests can be written to mock a fetch and ensure the data that is returned is as expected.
 
 ## Additional Impacts
  
-examples:
-* Will this require an increase resources ( Devs, DevOps ect )
-* Any security implications ? 
-* Does this need to be communicated in any way to effected stakeholders ? 
-
+* Will require devs to implement a way to handle data whenever new fragments are needed or created in order for it to be properly implemented
+* If someone new is assigned to the project, they will need to take mandatory AEM training prior to being given access to their account
+* Currently, when you try to login to AEM you're met with a security certificate issue
+* Using the AEM editor requires you to be on the ESDC network but the published content is publicly available
 
 ## Open Questions 
 
-Any open questions that can't be currently addressed
+* How will we handle filtering the data by language? We only have a single JSON endpoint so we'll have to look into how to properly handle that data coming in.
 
 
  
