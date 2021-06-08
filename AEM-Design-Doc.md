@@ -16,7 +16,11 @@ Content management systems create an easy way for our content creators to add co
 
 ## Context
 
-As mentioned above, we want to make adding content as accessible as possible for our content creators so that when the creators make revisions to the content fragment in AEM, the changes show up on our application.
+Looking at our user story
+
+>As a content designer, I would like to be able to use a CMS to manage the site content, so that I don’t have to ask the devs to make changes all the time or learn git to administer the changes myself.
+
+We want to make adding content as accessible as possible for our content creators so that when the creators make revisions to the content fragment in AEM, the changes show up on our application.
 
 ## Goals and Non-Goals 
 
@@ -76,6 +80,9 @@ And how our content fragments look in AEM once created:
 
 All of this data can then be retrieved from a JSON endpoint to be used in our topic boxes on our live domain.
 
+The below diagram gives an idea of what the proposed flow will look like:
+
+![AEM-workflow](https://user-images.githubusercontent.com/71025360/121225040-21d13200-c857-11eb-9a23-74f7f031415e.png)
 
 ## Testability, Monitoring and Alerting 
 
