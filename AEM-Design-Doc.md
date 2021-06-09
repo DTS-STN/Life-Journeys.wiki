@@ -82,7 +82,7 @@ All of this data can then be retrieved from a JSON endpoint to be used in our to
 
 The below diagram gives an idea of what the proposed flow will look like:
 
-![AEM-workflow](https://user-images.githubusercontent.com/71025360/121225040-21d13200-c857-11eb-9a23-74f7f031415e.png)
+![AEM-workflow](https://user-images.githubusercontent.com/71025360/121361095-f73cb300-c902-11eb-9e86-8f40f230f1ba.png)
 
 ## Testability, Monitoring and Alerting 
 
@@ -98,6 +98,7 @@ Unit tests can be written to mock a fetch and ensure the data that is returned i
 ## Open Questions 
 
 * How will we handle filtering the data by language? We only have a single JSON endpoint so we'll have to look into how to properly handle that data coming in.
+* As it stands right now the code is only deployed when `main` is updated. If content is added or updated through AEM, should that trigger a new build? What is the mechanism there?
 
 
  
